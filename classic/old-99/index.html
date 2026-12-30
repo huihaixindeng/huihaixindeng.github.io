@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>庄子简读第一篇逍遥游 · 慧海心灯</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" id="random-door" href="/" title="慧海心灯 · 点我随机开一扇门">慧海心灯</a>
+      <nav class="site-nav">
+        
+        <a href="/body/">身上事</a>
+        
+        <a href="/mind/">心里事</a>
+        
+        <a href="/classic/">古人事</a>
+        
+        <a href="/daily/">日子事</a>
+        
+        <a href="/series/">系列</a>
+        
+        <a href="/portal/">传送门</a>
+        
+        <a href="/roam/">漫游</a>
+        
+        <a href="/about/">关于</a>
+        
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    
+<article class="post">
+  <header class="post-head">
+    <h1>庄子简读第一篇逍遥游</h1>
+    <p class="post-meta">2026年08月13日</p>
+  </header>
+  <div class="post-body">
+    <p>《庄子》简读第一篇《逍遥游》</p>
+<p>庄子内篇七篇据说是庄子亲手写的。</p>
+<p>可以深读，可以简读。过年了，简读一下，有兴趣的朋友看看。将来如果有需要，我们可以深读。</p>
+<p>第一篇《逍遥游》写要将心带去往何方。目的是哪里？</p>
+<p>痛苦是源于有待——内心过度依赖。</p>
+<p>解法是到达逍遥——内心悬置依赖。</p>
+<p>我们的绝大部分痛苦来源于依赖，对功名、物质、他人评价的依赖。哪怕是大鹏，飞行九万里还要依赖风力。</p>
+<p>回归人之本然，去掉用与无用的成见，看到存在当下之用，便是逍遥之处。</p>
+<p>正如书中所说：无所可用，安所困苦载？（没有他人强加的用处被使用，而是从内心出发做事，又怎么会有可以抱怨的困苦产生呢？）</p>
+<p>所以第一篇论述的是人从“价值条件化”到“存在本真化”的一个旅程。从别人需要我做什么，到我原意做什么。从外在压力、利益驱动，到内在兴趣、意愿驱动的过程。</p>
+<p>我是海峰，宝爸一枚。平时主要接送孩子、做饭、打游戏。喜欢读书分享心得。公众号写的是我的“思想后花园”，一些个人体会，有兴趣的朋友多多关注我的公众号，多多讨论会激发写作灵感，促使我创作更多的内容。</p>
+
+  </div>
+  <nav class="post-nav">
+    <a class="prev" href="/classic/old-100/">上一篇<br><span>庄子简读第二篇齐物论</span></a>
+    
+  </nav>
+</article>
+<a class="float-home" href="/">回主页</a>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a class="footer-home" href="/">回主页</a></p>
+      <p>慧海心灯 · 白海峰的思想后花园</p>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    var el = document.getElementById("random-door");
+    if (!el) return;
+    el.addEventListener("click", function (e) {
+      e.preventDefault();
+      fetch("/index.json")
+        .then(function (r) { return r.json(); })
+        .then(function (list) {
+          if (list && list.length) {
+            location.href = list[Math.floor(Math.random() * list.length)].u;
+          } else { location.href = el.href; }
+        })
+        .catch(function () { location.href = el.href; });
+    });
+  })();
+
+   
+  (function () {
+    var box = document.querySelector(".daily-quote");
+    if (!box) return;
+    fetch("/index.json")
+      .then(function (r) { return r.json(); })
+      .then(function (list) {
+        if (!list || !list.length) return;
+        var today = new Date();
+        var key = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+        var h = 2166136261;
+        for (var i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+        var p = list[h % list.length];
+        var a = box.querySelector(".daily-quote-text");
+        var m = box.querySelector(".daily-quote-meta");
+        if (a) { a.href = p.u; a.textContent = p.s; }
+        if (m) { m.textContent = "—— 《" + p.t + "》"; }
+      })
+      .catch(function () {   });
+  })();
+
+   
+  (function () {
+    var els = document.querySelectorAll(".card, .post-item, .daily-quote");
+    if (!els.length) return;
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("is-in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.06 });
+    els.forEach(function (el) {
+      el.classList.add("reveal");
+      io.observe(el);
+    });
+  })();
+  </script>
+</body>
+</html>

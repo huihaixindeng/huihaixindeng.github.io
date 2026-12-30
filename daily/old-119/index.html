@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>人的五种基础需求1 · 慧海心灯</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" id="random-door" href="/" title="慧海心灯 · 点我随机开一扇门">慧海心灯</a>
+      <nav class="site-nav">
+        
+        <a href="/body/">身上事</a>
+        
+        <a href="/mind/">心里事</a>
+        
+        <a href="/classic/">古人事</a>
+        
+        <a href="/daily/">日子事</a>
+        
+        <a href="/series/">系列</a>
+        
+        <a href="/portal/">传送门</a>
+        
+        <a href="/roam/">漫游</a>
+        
+        <a href="/about/">关于</a>
+        
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    
+<article class="post">
+  <header class="post-head">
+    <h1>人的五种基础需求1</h1>
+    <p class="post-meta">2026年08月13日</p>
+  </header>
+  <div class="post-body">
+    <p>人有非常多的需求，其中有些需求是非常基础的，其他需求都在这些需求中产生。</p>
+<p>安全</p>
+<p>财富</p>
+<p>自由</p>
+<p>信任</p>
+<p>公平</p>
+<p>1、安全需求</p>
+<p>安全属水</p>
+<p>财富属木</p>
+<p>自由属火</p>
+<p>信任属土</p>
+<p>公平属金</p>
+<p>水滋养万物，没有安全，生活的一切美好都无从谈起。所以安全是生存或者生活的基础。战争、瘟疫、自然灾害、社会治安紊乱、家庭暴力等都会威胁到安全这个需求。</p>
+<p>2、安全种类</p>
+<p>安全有两种：</p>
+<p>身体安全、精神安全。</p>
+<p>身体安全包括：</p>
+<p>饮食安全、人身安全、财产安全。</p>
+<p>精神安全包括：</p>
+<p>免于恐惧、尊严安全。</p>
+<p>疫情中人要首先保证身体的安全与饮食的安全，其次是免于恐惧和尊严安全。</p>
+<p>3、对抗风险</p>
+<p>疫情肆虐，对人的安全有很大的威胁。疫情传播首先影响的是身体安全。疫情导致可能的疾病影响身体健康甚至生命。人在安全受威胁时首先会退缩隔离危险因素。但是疫情影响的不只是身体安全，还会造成精神的恐惧、财富的缩水、饮食的匮乏等危险。所以疫情中解决安全问题是需要多方面协调配合的。对于个人来说，疫情中首先要解决的是五大基本需要中的安全问题。</p>
+<p>1</p>
+<p>1</p>
+<p>3、对抗风险</p>
+<p>疫情肆虐，对人的安全有很大的威胁。疫情传播首先影响的是身体安全。疫情导致可能的疾病影响身体健康甚至生命。人在安全受威胁时首先会退缩隔离危险因素。但是疫情影响的不只是身体安全，还会造成精神的恐惧、财富的缩水、饮食的匮乏等危险。所以疫情中解决安全问题是需要多方面协调配合的。对于个人来说，疫情中首先要解决的是五大基本需要中的安全问题。</p>
+<p>1</p>
+<p>END</p>
+<p>1</p>
+<p>对于个人解决安全需求有个参考顺序：</p>
+<p>健康安全：有病治病，没病预防。比如疫情期间适当了解一些医学健康知识，提高自身免疫力，减少疫情感染风险。</p>
+<p>饮食健康：适当储存一些基础食物。容易存放、以备不时之需。比如土豆、茄子、红薯、米面油等。</p>
+<p>心理健康：调控睡眠的节律，对于因隔离被打断工作学习等内容暂时替换为简单娱乐。心理调控以减少焦虑、恐惧为主，适当增加可重复性的活动。有条件的情况下，可以进行一定的互助合作，避免心灵孤独对内心的损害。</p>
+
+  </div>
+  <nav class="post-nav">
+    <a class="prev" href="/daily/old-106/">上一篇<br><span>你的那些如果其实是在逃避结果</span></a>
+    <a class="next" href="/daily/old-122/">下一篇<br><span>人生五事005水触终始</span></a>
+  </nav>
+</article>
+<a class="float-home" href="/">回主页</a>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a class="footer-home" href="/">回主页</a></p>
+      <p>慧海心灯 · 白海峰的思想后花园</p>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    var el = document.getElementById("random-door");
+    if (!el) return;
+    el.addEventListener("click", function (e) {
+      e.preventDefault();
+      fetch("/index.json")
+        .then(function (r) { return r.json(); })
+        .then(function (list) {
+          if (list && list.length) {
+            location.href = list[Math.floor(Math.random() * list.length)].u;
+          } else { location.href = el.href; }
+        })
+        .catch(function () { location.href = el.href; });
+    });
+  })();
+
+   
+  (function () {
+    var box = document.querySelector(".daily-quote");
+    if (!box) return;
+    fetch("/index.json")
+      .then(function (r) { return r.json(); })
+      .then(function (list) {
+        if (!list || !list.length) return;
+        var today = new Date();
+        var key = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+        var h = 2166136261;
+        for (var i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+        var p = list[h % list.length];
+        var a = box.querySelector(".daily-quote-text");
+        var m = box.querySelector(".daily-quote-meta");
+        if (a) { a.href = p.u; a.textContent = p.s; }
+        if (m) { m.textContent = "—— 《" + p.t + "》"; }
+      })
+      .catch(function () {   });
+  })();
+
+   
+  (function () {
+    var els = document.querySelectorAll(".card, .post-item, .daily-quote");
+    if (!els.length) return;
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("is-in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.06 });
+    els.forEach(function (el) {
+      el.classList.add("reveal");
+      io.observe(el);
+    });
+  })();
+  </script>
+</body>
+</html>

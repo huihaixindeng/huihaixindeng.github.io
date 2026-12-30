@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乙巳年 · 慧海心灯</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" id="random-door" href="/" title="慧海心灯 · 点我随机开一扇门">慧海心灯</a>
+      <nav class="site-nav">
+        
+        <a href="/body/">身上事</a>
+        
+        <a href="/mind/">心里事</a>
+        
+        <a href="/classic/">古人事</a>
+        
+        <a href="/daily/">日子事</a>
+        
+        <a href="/series/">系列</a>
+        
+        <a href="/portal/">传送门</a>
+        
+        <a href="/roam/">漫游</a>
+        
+        <a href="/about/">关于</a>
+        
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    
+<div class="section-head">
+  
+  
+  <h1>乙巳年</h1>
+  
+</div>
+
+<div class="post-list">
+  
+  <a class="post-item" href="/daily/old-44/">
+    <span class="post-title">慧海诗集·2025乙巳年</span>
+    <span class="post-meta">2026-08-06</span>
+  </a>
+  
+</div>
+
+
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a class="footer-home" href="/">回主页</a></p>
+      <p>慧海心灯 · 白海峰的思想后花园</p>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    var el = document.getElementById("random-door");
+    if (!el) return;
+    el.addEventListener("click", function (e) {
+      e.preventDefault();
+      fetch("/index.json")
+        .then(function (r) { return r.json(); })
+        .then(function (list) {
+          if (list && list.length) {
+            location.href = list[Math.floor(Math.random() * list.length)].u;
+          } else { location.href = el.href; }
+        })
+        .catch(function () { location.href = el.href; });
+    });
+  })();
+
+   
+  (function () {
+    var box = document.querySelector(".daily-quote");
+    if (!box) return;
+    fetch("/index.json")
+      .then(function (r) { return r.json(); })
+      .then(function (list) {
+        if (!list || !list.length) return;
+        var today = new Date();
+        var key = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+        var h = 2166136261;
+        for (var i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+        var p = list[h % list.length];
+        var a = box.querySelector(".daily-quote-text");
+        var m = box.querySelector(".daily-quote-meta");
+        if (a) { a.href = p.u; a.textContent = p.s; }
+        if (m) { m.textContent = "—— 《" + p.t + "》"; }
+      })
+      .catch(function () {   });
+  })();
+
+   
+  (function () {
+    var els = document.querySelectorAll(".card, .post-item, .daily-quote");
+    if (!els.length) return;
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("is-in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.06 });
+    els.forEach(function (el) {
+      el.classList.add("reveal");
+      io.observe(el);
+    });
+  })();
+  </script>
+</body>
+</html>
