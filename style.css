@@ -793,6 +793,30 @@ body::after {
   flex-shrink: 0;
 }
 
+/* ---- 纸条箱（文章留言） ---- */
+.comments { margin-top: 34px; padding-top: 8px; border-top: 1px solid var(--line); }
+.comments-title { font-size: 19px; color: var(--brown); letter-spacing: 2px; }
+.comment-list { margin: 12px 0 18px; }
+.comment-item { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 10px 14px; margin: 10px 0; }
+.comment-name { color: var(--gold); font-size: 14px; font-weight: bold; }
+.comment-time { color: var(--ink-light); font-size: 12px; margin-left: 8px; }
+.comment-text { margin-top: 6px; color: var(--ink); font-size: 15px; line-height: 1.7; white-space: pre-wrap; word-break: break-all; }
+.comment-empty { color: var(--ink-light); font-size: 14px; }
+.comment-form input[type="text"], .comment-form textarea {
+  display: block; width: 100%; box-sizing: border-box; margin: 8px 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  color: var(--ink); padding: 9px 12px; font-size: 15px; font-family: inherit; resize: vertical;
+}
+.comment-form input:focus, .comment-form textarea:focus { outline: none; border-color: var(--gold); }
+.comment-form .c-hp { display: none; }
+.comment-form button {
+  background: var(--gold); color: #0c1226; font-weight: bold; border: none;
+  border-radius: 8px; padding: 8px 20px; font-size: 14.5px; cursor: pointer; letter-spacing: 1px;
+}
+.comment-form button:disabled { opacity: .6; cursor: wait; }
+.comment-acts { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+.comment-tip { color: var(--ink-light); font-size: 12.5px; }
+
 /* ---- 主页栏目卡片：加实体按键手感 ---- */
 .card {
   box-shadow: 0 5px 0 rgba(0, 0, 0, 0.28);

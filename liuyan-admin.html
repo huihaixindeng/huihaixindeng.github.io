@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>留言小灶 · 海峰专用</title>
+<style>
+  body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; background: #16130f; color: #e8ddc8; margin: 0; padding: 24px 16px; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 22px; color: #d4a94e; letter-spacing: 2px; }
+  input, button, textarea { font-size: 15px; border-radius: 8px; border: 1px solid #4a4030; background: #221d15; color: #e8ddc8; padding: 8px 12px; }
+  button { cursor: pointer; background: #d4a94e; color: #16130f; font-weight: bold; border: none; }
+  button.ghost { background: transparent; color: #c88; border: 1px solid #644; font-weight: normal; }
+  button:hover { opacity: .85; }
+  .card { background: #221d15; border: 1px solid #3a3226; border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
+  .meta { font-size: 12.5px; color: #9a8c6e; margin-bottom: 6px; }
+  .text { font-size: 15.5px; line-height: 1.7; white-space: pre-wrap; word-break: break-all; }
+  .acts { margin-top: 10px; display: flex; gap: 10px; }
+  .tip { color: #9a8c6e; font-size: 13px; }
+  #gate { margin: 60px auto; text-align: center; }
+  #gate input { width: 240px; margin: 12px 0; display: block; margin-left: auto; margin-right: auto; }
+  .empty { color: #9a8c6e; padding: 40px 0; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>留言小灶</h1>
+  <div id="gate">
+    <p>这里是留言审核的小灶，外人进不来。</p>
+    <input type="password" id="key" placeholder="管理口令">
+    <button id="go">进来</button>
+    <p class="tip" id="gate-tip"></p>
+  </div>
+  <div id="board" style="display:none">
+    <p class="tip">待审留言：<span id="count">…</span> 条　<button class="ghost" id="refresh">刷新</button>　<button class="ghost" id="logout">换口令</button></p>
+    <div id="list"></div>
+  </div>
+</div>
+<script>
+(function () {
+  var key = localStorage.getItem("admin_key") || "";
+  var listEl = document.getElementById("list");
+
+  function gate(on) {
+    document.getElementById("gate").style.display = on ? "block" : "none";
+    document.getElementById("board").style.display = on ? "none" : "block";
+  }
+  if (key) { gate(false); load(); }
+
+  document.getElementById("go").onclick = function () {
+    key = document.getElementById("key").value.trim();
+    if (!key) return;
+    localStorage.setItem("admin_key", key);
+    gate(false); load();
+  };
+  document.getElementById("key").addEventListener("keydown", function (e) { if (e.key === "Enter") document.getElementById("go").click(); });
+  document.getElementById("refresh").onclick = load;
+  document.getElementById("logout").onclick = function () { localStorage.removeItem("admin_key"); key = ""; gate(true); };
+
+  function api(opts, done, fail) {
+    fetch("/api/admin", Object.assign({ headers: { "x-admin-key": key } }, opts))
+      .then(function (r) { if (r.status === 401) { gate(true); throw new Error("口令不对"); } return r.json(); })
+      .then(done).catch(function (e) { if (fail) fail(e); });
+  }
+
+  function esc(s) { var d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
+
+  function load() {
+    listEl.innerHTML = '<p class="empty">端上来……</p>';
+    api({}, function (data) {
+      var list = data.list || [];
+      document.getElementById("count").textContent = list.length;
+      if (!list.length) { listEl.innerHTML = '<p class="empty">灶上干净，没有等审的留言。</p>'; return; }
+      listEl.innerHTML = list.map(function (m) {
+        var t = new Date(m.ts);
+        var time = t.getFullYear() + "-" + (t.getMonth() + 1) + "-" + t.getDate() + " " + t.toTimeString().slice(0, 5);
+        return '<div class="card" id="m-' + m.id + '">'
+          + '<div class="meta">' + esc(m.name) + ' · ' + time + ' · 《' + esc(m.title) + '》</div>'
+          + '<div class="text">' + esc(m.text) + '</div>'
+          + '<div class="acts"><button onclick="act(\'approve\',\'' + m.id + '\')">放行</button>'
+          + '<button class="ghost" onclick="act(\'del\',\'' + m.id + '\')">删掉</button></div>'
+          + '</div>';
+      }).join("");
+    }, function (e) { document.getElementById("gate-tip").textContent = e.message || "加载失败"; });
+  }
+
+  window.act = function (op, id) {
+    api({ method: "POST", body: JSON.stringify({ op: op, id: id }) }, function () {
+      var el = document.getElementById("m-" + id);
+      if (el) el.remove();
+      var c = document.getElementById("count");
+      c.textContent = Math.max(0, parseInt(c.textContent) - 1);
+    });
+  };
+})();
+</script>
+</body>
+</html>
